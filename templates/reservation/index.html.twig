@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Réservations{% endblock %}
+
+{% block body %}
+<h1>Mes Réservations</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Trajet</th>
+            <th>Nombre de places</th>
+            <th>État</th>
+            <th>Date de réservation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for reservation in reservations %}
+        <tr>
+            <td>{{ reservation.id }}</td>
+
+            <td>
+                {% if reservation.trajet %}
+                    {{ reservation.trajet.villeDepart ?? 'N/A' }} → {{ reservation.trajet.villeArrivee ?? 'N/A' }}
+                    <br>
+                    Le {{ reservation.trajet.dateDepart ? reservation.trajet.dateDepart|date('d/m/Y H:i') : 'N/A' }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+
+            <td>{{ reservation.nombrePlaces }}</td>
+
+            <td>
+                {% if reservation.etat == 'en_attente' %}
+                    <span class="badge bg-warning">En attente</span>
+                {% elseif reservation.etat == 'confirmée' %}
+                    <span class="badge bg-success">Confirmée</span>
+                {% elseif reservation.etat == 'refusée' %}
+                    <span class="badge bg-danger">Refusée</span>
+                {% elseif reservation.etat == 'annule' %}
+                    <span class="badge bg-secondary">Annulée</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ reservation.etat ?? 'N/A' }}</span>
+                {% endif %}
+            </td>
+
+            <td>{{ reservation.dateReservation ? reservation.dateReservation|date('d/m/Y H:i') : 'N/A' }}</td>
+
+            <td>
+                <a href="{{ path('app_reservation_show', {'id': reservation.id}) }}">Voir</a>
+                <a href="{{ path('app_reservation_edit', {'id': reservation.id}) }}">Modifier</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6">Aucune réservation trouvée</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_reservation_new') }}" class="btn btn-primary">Créer une réservation</a>
+{% endblock %}

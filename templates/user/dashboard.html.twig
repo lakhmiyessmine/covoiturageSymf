@@ -1,0 +1,17 @@
+<h1>Bienvenue {{ user.nom }} !</h1>
+
+<p>Type de compte : {{ user.roleType }}</p>
+
+<a class="btn btn-primary" href="{{ path('user_edit', {id: user.id}) }}">
+    Modifier mes informations
+</a>
+
+<a class="btn btn-danger mt-2" href="{{ path('user_delete', {id: user.id}) }}">
+    Supprimer mon compte
+</a>
+
+{% if 'ROLE_CONDUCTEUR' in user.roles %}
+    <a class="btn btn-success mt-2" href="{{ path('app_trajet_new') }}">
+        Publier un trajet
+    </a>
+{% endif %}

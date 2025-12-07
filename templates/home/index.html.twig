@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<h1>Bienvenue {{ app.user.username }}</h1>
+
+{% if is_granted('ROLE_PASSAGER') %}
+    <h2>Trajets disponibles</h2>
+    <form method="get" class="mb-3">
+        <input type="text" name="q" placeholder="Rechercher un trajet..." class="form-control" value="{{ app.request.get('q') }}">
+    </form>
+
+    <ul class="list-group">
+        {% for trajet in trajets %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ trajet.depart }} → {{ trajet.arrivee }} | {{ trajet.placesDisponibles }} places disponibles
+                <a class="btn btn-primary btn-sm" href="{{ path('reserver_trajet', {'id': trajet.id}) }}">Réserver</a>
+            </li>
+        {% else %}
+            <li class="list-group-item">Aucun trajet disponible.</li>
+        {% endfor %}
+    </ul>
+{% elseif is_granted('ROLE_CONDUCTEUR') %}
+    <h2>Mes trajets publiés</h2>
+    <ul class="list-group">
+        {% for trajet in trajets %}
+            <li class="list-group-item">
+                {{ trajet.depart }} → {{ trajet.arrivee }} | {{ trajet.placesDisponibles }} places
+                <a href="{{ path('app_trajet_show', {'id': trajet.id}) }}" class="btn btn-info btn-sm">Voir</a>
+                <a href="{{ path('app_trajet_edit', {'id': trajet.id}) }}" class="btn btn-warning btn-sm">Éditer</a>
+            </li>
+        {% else %}
+            <li class="list-group-item">Vous n’avez pas encore publié de trajets.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('app_trajet_new') }}" class="btn btn-success mt-3">Créer un nouveau trajet</a>
+{% endif %}
+{% endblock %}

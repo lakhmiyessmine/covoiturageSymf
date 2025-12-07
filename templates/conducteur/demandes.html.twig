@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demandes de réservation{% endblock %}
+
+{% block body %}
+<h1>Demandes de réservation</h1>
+
+<h2>Mes trajets</h2>
+<ul>
+    {% for trajet in trajets %}
+        <li>
+            {{ trajet.villeDepart }} → {{ trajet.villeArrivee }}
+            | {{ trajet.placesDisponibles }} places
+        </li>
+    {% else %}
+        <li>Aucun trajet publié.</li>
+    {% endfor %}
+</ul>
+
+<h2>Demandes en attente</h2>
+<ul class="list-group">
+    {% for demande in demandes %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ demande.passager.email }}
+            a réservé {{ demande.nombrePlaces }} place(s)
+            pour {{ demande.trajet.villeDepart }} → {{ demande.trajet.villeArrivee }}
+
+            <div>
+                <form method="post"
+                      action="{{ path('conducteur_reservation_action', {'id': demande.id}) }}"
+                      style="display:inline">
+                    <input type="hidden" name="action" value="confirmer">
+                    <button class="btn btn-success btn-sm">Confirmer</button>
+                </form>
+
+                <form method="post"
+                      action="{{ path('conducteur_reservation_action', {'id': demande.id}) }}"
+                      style="display:inline">
+                    <input type="hidden" name="action" value="supprimer">
+                    <button class="btn btn-danger btn-sm">Supprimer</button>
+                </form>
+            </div>
+        </li>
+    {% else %}
+        <li class="list-group-item">Aucune demande en attente.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

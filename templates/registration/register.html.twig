@@ -1,0 +1,25 @@
+{# templates/registration/register.html.twig - CORRIGÉ #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Inscription</h1>
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword) }}
+        
+        {# SI VOUS AVEZ LE CHAMP agreeTerms (c'est souvent le cas) #}
+        {# Affichez-le explicitement si vous voulez le contrôler. #}
+        {% if registrationForm.agreeTerms is defined %}
+            {{ form_row(registrationForm.agreeTerms) }}
+        {% endif %}
+
+        <button class="btn btn-success">S’inscrire</button>
+    {{ form_end(registrationForm) }} 
+    
+    {# Remarque : form_end() inclut form_rest() (qui inclut le jeton CSRF) #}
+</div>
+{% endblock %}

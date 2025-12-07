@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des trajets{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Trajets</h1>
+    <a href="{{ path('app_trajet_new') }}" class="btn btn-success mb-3">Ajouter un trajet</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Départ</th>
+                <th>Destination</th>
+                <th>Date</th>
+                <th>Places</th>
+                <th>Prix</th>
+                <th>Conducteur</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for trajet in trajets %}
+            <tr>
+                <td>{{ trajet.villeDepart }}</td>
+                <td>{{ trajet.villeArrivee }}</td> {# corrigé ici #}
+                <td>{{ trajet.dateDepart ? trajet.dateDepart|date('d/m/Y H:i') : '' }}</td>
+                <td>{{ trajet.placesDisponibles }}</td>
+                <td>{{ trajet.prixParPlace }} €</td> {# corrigé ici #}
+                <td>{{ trajet.conducteur.email }}</td>
+                <td>
+                    <a href="{{ path('app_trajet_show', {'id': trajet.id}) }}" class="btn btn-secondary btn-sm">Voir</a>
+                    <a href="{{ path('app_trajet_edit', {'id': trajet.id}) }}" class="btn btn-primary btn-sm">Modifier</a>
+                    <form method="post" action="{{ path('app_trajet_delete', {'id': trajet.id}) }}" style="display:inline-block">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trajet.id) }}">
+                        <button class="btn btn-danger btn-sm">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Aucun trajet trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

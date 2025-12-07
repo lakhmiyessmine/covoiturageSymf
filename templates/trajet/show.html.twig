@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Trajet{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Trajet</h1>
+
+    <table class="table table-bordered">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ trajet.id }}</td>
+            </tr>
+            <tr>
+                <th>VilleDepart</th>
+                <td>{{ trajet.villeDepart }}</td>
+            </tr>
+            <tr>
+                <th>VilleArrivee</th>
+                <td>{{ trajet.villeArrivee }}</td>
+            </tr>
+            <tr>
+                <th>PointDepart</th>
+                <td>{{ trajet.pointDepart }}</td>
+            </tr>
+            <tr>
+                <th>PointArrivee</th>
+                <td>{{ trajet.pointArrivee }}</td>
+            </tr>
+            <tr>
+                <th>DateDepart</th>
+                <td>{{ trajet.dateDepart ? trajet.dateDepart|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>PrixParPlace</th>
+                <td>{{ trajet.prixParPlace }}</td>
+            </tr>
+            <tr>
+                <th>PlacesDisponibles</th>
+                <td>{{ trajet.placesDisponibles }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ trajet.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mb-3">
+        <a href="{{ path('app_trajet_index') }}" class="btn btn-secondary">Retour à la liste</a>
+        <a href="{{ path('app_trajet_edit', {'id': trajet.id}) }}" class="btn btn-primary">Modifier</a>
+        {{ include('trajet/_delete_form.html.twig') }}
+    </div>
+
+    {% if is_granted('ROLE_PASSAGER') %}
+        <a href="{{ path('reserver_trajet', {id: trajet.id}) }}" class="btn btn-success">
+            Réserver ce trajet
+        </a>
+    {% endif %}
+</div>
+{% endblock %}

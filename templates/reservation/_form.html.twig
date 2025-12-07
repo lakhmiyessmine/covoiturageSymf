@@ -1,0 +1,17 @@
+{{ form_start(form) }}
+    {{ form_errors(form) }}
+
+    <div class="mb-3">
+        {{ form_label(form.trajet) }}
+        {{ form_widget(form.trajet, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.trajet) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.nombrePlaces) }}
+        {{ form_widget(form.nombrePlaces, {'attr': {'class': 'form-control', 'min': 1}}) }}
+        {{ form_errors(form.nombrePlaces) }}
+    </div>
+
+    <button class="btn btn-primary">{{ button_label|default('Réserver') }}</button>
+{{ form_end(form) }}
